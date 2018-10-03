@@ -33,6 +33,13 @@ Agenda
       live-server public/
     ```
 * Hello React
+  * Use CDN to link to React
+  ```html
+      <script src="https://unpkg.com/react@16.0.0/umd/react.development.js"></script>
+      <script src="https://unpkg.com/react-dom@16.0.0/umd/react-dom.development.js"></script>
+      <script src="/scripts/app.js"></script>
+  ```
+  * Note: react & react-dom are from CDN; /scripts/app.js is under app root, i.e. public/
 * Setting up Babel
 * Exploring JSX
 * JSX Expression
