@@ -1,15 +1,18 @@
-* Prerequisites
-  * DOM v.s. Virtual DOM
-  * Babel
-    * Translate ReactJS to Vanilla JS
-    * Install Babel
-      * $npm init under proj folder
-      * $npm install --save-dev babel-cli babel-preset-react
-    * Setup Babel Env
-      * Create .babelrc file in the root of the proj
-        * Add { "presets" : [react] }
-      * Modify package.json
-        * "script":{ "babel" : "babel app --watch -d build" }
-    * Execute Bable CLI
-        * $npm run babel
-  * JSX
+## The Complete React Web Developer Course with Redux
+
+* Setting up Your Environment
+* Hello React
+* React Components
+* Stateless Functional Components
+* Webpack
+* Using a Third-Party Component
+* Styling React
+* React-Router
+* Redux
+* React with Redux
+* Testing Your Application
+* Deploying Your Apps
+* Firebase 101
+* Firebase with Redux
+* Firebase Authentication
+* Styling Budget App
