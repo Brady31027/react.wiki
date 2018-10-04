@@ -59,6 +59,54 @@ Agenda
     * Otherwise we have to use the old fashion way -- React.createElement(...)
    
 * Setting up Babel
+  * Install Babel CLI
+  ```sh
+   yarn global add babel-cli@6.24.1
+  ```
+  * Generate package.json to manage the leveraged packages
+  ```sh
+   yarn init
+  ```
+  * Contents of package.json
+  ```json
+   {
+     "name": "Section2",
+     "version": "1.0.0",
+     "description": "online course notes",
+     "main": "index.js",
+     "author": "Brady",
+     "license": "MIT"
+   }
+  ```
+  * Install Babel presets including react plugin and env plugin
+  ```sh
+   yarn add babel-preset-react@6.24.1 babel-preset-env@1.5.2
+  ```
+  * Now the contents of packages will become as follows
+  ```json
+   {
+    "name": "Section2",
+    "version": "1.0.0",
+    "description": "online course notes",
+    "main": "index.js",
+    "author": "Brady",
+    "license": "MIT",
+    "dependencies": {
+      "babel-preset-env": "1.5.2",
+      "babel-preset-react": "6.24.1"
+    }
+   }
+  ```
+  * Move app.js to <app_root>/src/
+  * Use Babel to translate app.js
+  ```sh
+   babel src/app.js --out-file=public/scripts/app.js --presets=env,react
+  ```
+  * We can add --watch argument to fulfill the dynamic translation
+  ```sh
+    babel src/app.js --out-file=public/scripts/app.js --presets=env,react --watch
+  ```
+  * Launch live-server in another terminal console
 * Exploring JSX
 * JSX Expression
 * Conditional Rendering in JSX
