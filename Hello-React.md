@@ -26,6 +26,10 @@ Agenda
   ```sh
     yarn global add live-server
   ```
+  or on Windows
+  ```sh
+   npm install -g live-server
+  ```
   * Run HTML code via live-server
     * cd to app root
     * launch live-server
@@ -62,6 +66,10 @@ Agenda
   * Install Babel CLI
   ```sh
    yarn global add babel-cli@6.24.1
+  ```
+  or on Windows
+  ```sh
+   npm install -g babel-cli@6.24.1
   ```
   * Generate package.json to manage the leveraged packages
   ```sh
@@ -108,6 +116,34 @@ Agenda
   ```
   * Launch live-server in another terminal console
 * Exploring JSX
+  * Rule: we can only have one root element
+    * Example: 
+    ```javascript    
+     var template = <p>This is JSX expression</p><p>haha</p>; // (NG)
+    ```
+    ```javascript
+     var template = <div><p>This is JSX expression</p><p>haha</p></div>; // (OK)
+    ```
+  * We can use multiple lines to declare our JSX template
+    * Example:
+    ```javascript
+     var template = 
+       <div>
+         <p> This is JSX expression </p>
+         <p> haha </p>
+       </div>;
+    ```
+  * To make our template more readable, we can use () to enclose our template
+    * Example:
+    ```javascript
+     var template = (
+        <div>
+            <p> This is JSX expression </p>
+            <p> haha </p>
+        </div>
+    );
+    ```
+
 * JSX Expression
 * Conditional Rendering in JSX
 * ES6: const and let
