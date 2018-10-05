@@ -143,8 +143,25 @@ Agenda
         </div>
     );
     ```
-
 * JSX Expression
+  * Inject variables to JSX template
+    * One-way binding: { var }
+    ```javascript
+      var data = {
+       title: "This is JSX expr",
+       desc: "This is some info",
+      };
+      var template = (
+        <div>
+          <h2> {data.title} </h2>
+          <p> {data.desc} </p>
+          <ol>
+            <li>Item one</li>
+            <li>Item two</li>
+          </ol>
+       </div>
+     );
+    ```
 * Conditional Rendering in JSX
 * ES6: const and let
 * ES6: Arrow Functions
