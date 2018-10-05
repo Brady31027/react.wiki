@@ -163,6 +163,38 @@ Agenda
      );
     ```
 * Conditional Rendering in JSX
+  * By function
+    * Example:
+    ```javascript
+     function getTitle(title) {
+        if (title) {
+            return title;
+        } else {
+            return "No Title";
+        }
+     }
+     var template = (
+        <div>
+         <h2> {getTitle(data.title)} </h2>
+        </div>
+     );
+    ```
+  * By ternary conditional operator (?:)
+    ```javascript
+     var template = (
+        <div>
+            <p> {data.desc? data.desc: 'no desc'} </p>
+        </div>
+     );
+    ```
+  * By AND operator
+    ```javascript
+     var template = (
+        <div>
+            <p> {data.zipcode == 12345 && 'valid ragion'}</p>
+        </div>
+     );
+    ```
 * ES6: const and let
 * ES6: Arrow Functions
 * Events and Attributes
