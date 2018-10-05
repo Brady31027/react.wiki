@@ -196,6 +196,57 @@ Agenda
      );
     ```
 * ES6: const and let
+  * "Var", "Let", and "Const" are all function scoping
+    * Example:
+    ```javascript
+      function getName() {
+        var name = '123';
+        return name;
+      }
+      getName();
+      console.log("Name:"+name); // output: Name:
+    ``` 
+  * What is bad for using "var"?
+    * Variable redefinition
+      * Example:
+      ```javascript
+       var name = "123";
+       var name = "456";
+       console.log('name', name); // output: name 456
+      ```
+    * No block scoping (such as for-loop and if-statement)
+      * Example:
+      ```javascript
+       var name = "123 456";
+       if (name) {
+         var firstName = name.split(" ")[0];
+       }
+       console.log("first name:"+firstName); // output: first name:123
+      ```
+  * How "let" and "const" are gonna solve variable redefinition?
+    * Example:
+      ```javascript
+       let name = "123";
+       let name = "456";
+       console.log('name', name); // output: Duplicate declaration "name"
+      ```
+  * How "let" and "const" are gonna address block scoping?
+    * Example:
+    ```javascript
+     var name = "123 456";
+     if (name) {
+        let firstName = name.split(" ")[0];
+     }
+     console.log("first name:"+firstName);
+     // output: Uncaught ReferenceError: firstName is not defined
+    ```
+  * What is "const" for?
+    * Example:
+    ```javascript
+      const name = "123";
+      name = "456";
+      console.log('name', name); //output: "name" is read-only
+    ```
 * ES6: Arrow Functions
 * Events and Attributes
 * Data Binding
