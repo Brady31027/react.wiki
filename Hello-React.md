@@ -248,6 +248,133 @@ Agenda
       console.log('name', name); //output: "name" is read-only
     ```
 * ES6: Arrow Functions
+  * Traditional function declaration & implementation
+  ```javascript
+   const square = function(x) {
+     return x * x;
+   }
+  ```
+  * Modify to arrow function
+  ```javascript
+   const square2 = (x) => {
+     return x * x;
+   }
+  ```
+  * A more simple syntax
+  ```javascript
+   const square3 = (x) => x * x;
+  ```
+  * Characteristics of using arrow function
+    * No more "arguments" keyword
+    ```javascript
+     const add = function(a, b) {
+       console.log(arguments); // check input arguments
+       return a + b;
+     }
+     console.log(add(1, 2, 3)); // output: 3
+    ```
+    ```javascript
+     const add2 = (a, b) => {
+        console.log(arguments); // arguments is not defined
+        return a + b;
+     }
+     console.log(add2(1, 2, 3));
+    ```
+    * "this" is not bound to arrow function
+      * An OK example by using traditional function
+      ```javascript
+       const user = {
+         name: '123', 
+         hobits: ['surfing', 'music', 'coding'],
+         printHobits: function() {
+             this.hobits.forEach( function(hobit) {
+                 console.log(hobit);
+             });
+         }
+       };
+       user.printHobits(); // output: surfing music coding
+      ```
+      * A NG example by using traditional function and "this" keyword
+      ```javascript
+       const user = {
+         name: '123', 
+         hobits: ['surfing', 'music', 'coding'],
+         printHobits: function() {
+             console.log(this.name); // output: 123
+             this.hobits.forEach( function(hobit) {
+                 // because the current context is bounded by another function, we can't use this.name - 
+                 // unless we copy the context to this scope -- see next example!
+                 // another solution is to change the inside function to arrow function!
+                 console.log(this.name); // Cannot read property 'name' of undefined
+                 console.log(hobit);
+             });
+         }
+      };
+      user.printHobits();
+      ```
+      * A workaround to access "this" by copying it to "that"
+      ```javascript
+       const user = {
+          name: '123', 
+          hobits: ['surfing', 'music', 'coding'],
+          printHobits: function() {
+              console.log(this.name);
+              var that = this;
+              this.hobits.forEach( function(hobit) {
+                  console.log(that.name); // output: 123
+                  console.log(hobit);
+              });
+          }
+       };
+       user.printHobits();
+      ```
+      * A workaround to access "this" by using arrow function
+      ```javascript
+       const user = {
+           name: '123', 
+           hobits: ['surfing', 'music', 'coding'],
+           printHobits: function() {
+              this.hobits.forEach( (hobit) => { // use arrow function!
+                  console.log(this.name);
+                  console.log(hobit);
+              });
+           }
+       };
+       user.printHobits();
+      ```
+      * Refine our code
+      ```javascript
+       const user = {
+         name: '123', 
+         hobits: ['surfing', 'music', 'coding'],
+         printHobits() { // Don't have to use function_name: function () { ...} !
+             console.log(this.name);
+             this.hobits.forEach( (hobit) => {
+                 console.log(this.name);
+                 console.log(hobit);
+             });
+          }
+       };
+       user.printHobits();
+      ```
+      * Use "map" function to translate each elements in the array and return a new array
+      ```javascript
+       const user = {
+          name: '123', 
+          hobits: ['surfing', 'music', 'coding'],
+          printHobits() {
+              console.log(this.name);
+              // use map instead of forEach
+              // and of course we can make it shorter by using -
+              // const hobitList = this.hobits.map( (hobit) => hobit);
+              const hobitList = this.hobits.map( (hobit) => {
+                  return hobit;
+              });
+              return hobitList;
+           }
+       };
+       console.log(user.printHobits());
+      ```
 * Events and Attributes
 * Data Binding
 * Forms and Inputs
