@@ -480,4 +480,14 @@ Agenda
    </button>
   ```
 * Picking an option
+  * Algorithm be like: select a random number from [0, 1), multiply by the length of the array, and do the floor
+  * Example:
+  ```javascript
+   const onPickHandler = () => {
+      const randomNum = Math.random(); // [0, 1)
+      const index = Math.floor(toDoList.length * randomNum);
+      const element = toDoList[index];
+      console.log(element);
+   }
+  ```
 * Visibility toggle
