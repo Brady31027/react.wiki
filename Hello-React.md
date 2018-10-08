@@ -376,6 +376,26 @@ Agenda
        console.log(user.printHobits());
       ```
 * Events and Attributes
+  * Create a button and a count variable
+  ```javascript
+    let count = 0;
+    var template = (
+        <div>
+            <p>count: {count} </p>
+            <button id="addOneId" className="addsOneClass">+1</button>
+        </div>
+    );
+  ```
+  * Create a click event listener and attach to the button
+  ```javascript
+    <button id="addOneId" className="addsOneClass" 
+            onClick={ ()=>{
+                count += 1;
+                console.log(count);
+            }}> 
+            +1
+    </button>
+  ``` 
 * Data Binding
 * Forms and Inputs
 * Arrays in JSX
