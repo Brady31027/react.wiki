@@ -448,5 +448,36 @@ Agenda
    );
   ```
 * Arrays in JSX
+  * Display an array
+  ```javascript
+   let toDoList = ['item 1', 'item 2', 'item 3'];
+   <ul>
+        {
+            toDoList.map( (item, i) => {
+                return <li key={i}> {item} </li>
+            })
+        }
+   </ul>
+  ```
+  * Add an element to the array
+  ```javascript
+   let toDoList = ['item 1', 'item 2', 'item 3'];
+   const onSubmitHandler = (e) => {
+       e.preventDefault(); // prevent default full-page refresh
+       const content = e.target.elements.identifier.value; // obtain input value
+       e.target.elements.identifier.value = ''; // refresh the input column
+       toDoList.push(content); // add a new element to the array
+       updateUi();
+   }
+  ```
+  * Remove all elements from an array
+  ```javascript
+   <button onClick={() => {
+                toDoList = [];
+                updateUi();
+              }}>
+      remove all
+   </button>
+  ```
 * Picking an option
 * Visibility toggle
