@@ -479,7 +479,7 @@ Agenda
       remove all
    </button>
   ```
-* Picking an option
+* Picking an element from an array
   * Algorithm be like: select a random number from [0, 1), multiply by the length of the array, and do the floor
   * Example:
   ```javascript
@@ -490,4 +490,3 @@ Agenda
       console.log(element);
    }
   ```
-* Visibility toggle
