@@ -419,6 +419,34 @@ Agenda
     updateUi();
   ```
 * Forms and Inputs
+  * Create a form and attach a input column and a button to it
+  ```javascript
+    const template = (
+        <div>
+            <form>
+                <input type="text" name="identifier"></input>
+                <button>submit</button>
+            </form>
+        </div>
+    );
+  ```
+  * Attach an event handler to the form
+  ```javascript
+   const onSubmitHandler = (e) => {
+        e.preventDefault(); // prevent default full-page refresh
+        const content = e.target.elements.identifier.value; // obtain input value
+        e.target.elements.identifier.value = ''; // refresh the input column
+        console.log(content);
+   }
+   const template = (
+        <div>
+            <form onSubmit={onSubmitHandler}>
+                <input type="text" name="identifier"></input>
+                <button>submit</button>
+            </form>
+        </div>
+   );
+  ```
 * Arrays in JSX
 * Picking an option
 * Visibility toggle
