@@ -2,7 +2,7 @@
 
 * [Setting up Your Environment](https://github.com/Brady31027/react/wiki/Setting-up-Your-Environment)
 * [Hello React](https://github.com/Brady31027/react/wiki/Hello-React)
-* React Components
+* [React Components](https://github.com/Brady31027/react/wiki/React-Components)
 * Stateless Functional Components
 * Webpack
 * Using a Third-Party Component
