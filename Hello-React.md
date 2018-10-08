@@ -397,7 +397,27 @@ Agenda
             +1
     </button>
   ``` 
-* Data Binding
+* Data Binding -- Bind your data to the UI
+  * Re-render the counter without using "state" -- Encapsulate template into a function
+  ```javascript
+    let count = 0;
+    const updateUi = () => {
+        var template = (
+            <div>
+                <p>count: {count} </p>
+                <button id="addOneId" className="addsOneClass" 
+                    onClick={ ()=>{
+                        count += 1;
+                        updateUi(); // update the template itself
+                    }}> 
+                 +1
+                </button>
+            </div>
+        );
+        ReactDOM.render(template, document.getElementById('app'));
+    }
+    updateUi();
+  ```
 * Forms and Inputs
 * Arrays in JSX
 * Picking an option
