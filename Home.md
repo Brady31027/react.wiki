@@ -1,7 +1,7 @@
 ## The Complete React Web Developer Course with Redux
 
 * [Setting up Your Environment](https://github.com/Brady31027/react/wiki/Setting-up-Your-Environment)
-* Hello React
+* [Hello React](https://github.com/Brady31027/react/wiki/Hello-React)
 * React Components
 * Stateless Functional Components
 * Webpack
