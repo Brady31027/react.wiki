@@ -2,6 +2,7 @@
 Goal
 * Build a todo list app
 * https://github.com/Brady31027/react/tree/master/react-js/to-do-list/src 
+* https://github.com/Brady31027/react/blob/master/react-js/to-do-list/src/playground/counter-example.js
 
 ***
 Agenda
