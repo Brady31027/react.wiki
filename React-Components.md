@@ -87,6 +87,75 @@ Agenda
      console.log(me.sayHi()); // output: Hi! Brady is a CS student
     ```
   * Create a React Component
+    * Basic example
+    ```javascript
+     class Header extends React.Component {
+        // "render" is a mandatory function for React Component!
+        // it describes the JSX expressions for this component.
+        render () {
+            return (
+                <div>
+                    <p>Hello React Component</p>
+                </div>
+            );
+        }
+     }
+     const template = (
+         <Header />
+     );
+     ReactDOM.render(template, document.getElementById('app'));
+    ```
+    * We can create multiple Components in a file
+    ```javascript
+     class Header extends React.Component {
+         render () {
+             return (
+                 <div>
+                     <h1>Title</h1>
+                 </div>
+             );
+         }
+     }
+
+      class ToDoList extends React.Component {
+          render () {
+             return (
+                  <div>
+                     <ul>
+                         <li>item 1</li>
+                         <li>item 2</li>
+                         <li>item 3</li>
+                      </ul>
+                 </div>
+             );
+         }
+      }
+
+      class Action extends React.Component {
+          render () {
+              return (
+                  <div>
+                     <form>
+                         <input type="text" name="option"></input>
+                         <button>add option</button>
+                     </form>
+                     <button>pick one option</button>
+                     <button>remove all</button>
+                 </div>
+             );
+         }
+     }
+
+     const template = (
+         <div>
+             <Header />
+             <ToDoList />
+             <Action />
+         </div>
+     );
+
+     ReactDOM.render(template, document.getElementById('app'));
+    ```
   * Nesting Component
   * Component Props
   * Events and Methods
