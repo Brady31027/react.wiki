@@ -247,7 +247,7 @@ Agenda
       ```
   * Events and Methods
     * How to create Component based event handler?
-      * Add event handlers which will be triggered by onClick evnet to the component
+      * Add onClick handlers to the component
       ```javascript
        class Action extends React.Component {
           pickOption() {
@@ -268,6 +268,15 @@ Agenda
                   </div>
                );
            }
+       }
+      ```
+      * Add onSubmit handler for the form in the component
+      ```javascript
+       addOption(e) {
+            e.preventDefault();
+            let option = e.target.elements.option.value;
+            console.log(`add ${option}`);
+            e.target.elements.option.value = '';
        }
       ```
   * Method Binding
