@@ -338,6 +338,60 @@ Agenda
            this.getItemLength = this.getItemLength.bind(this); // bind instance function to the Comp context
        }
       ```
+      * use arrow function inside the render function
   * Component States
+    * Think about the non-state counter
+    ```javascript
+     class Counter extends React.Component {
+        constructor (props) {
+        super(props);
+        this.count = 0;
+     }
+     render () {
+        return (
+            <div>
+                <p>count: {this.count} </p> // since this.count is a instance variable, it won't trigger UI update!
+                <button id="addOneId" className="addsOneClass" 
+                    onClick={ ()=>{
+                        this.count += 1;
+                        console.log(this.count);
+                    }}> 
+                +1
+                </button>
+             </div> 
+           );
+        }
+     }
+     class App extends React.Component {
+        render () {
+          return (
+              <Counter />
+          );
+        }
+     }
+
+     ReactDOM.render(<App />, document.getElementById('app'));
+    ```
+    * Use state to track the variable
+    ```javascript
+     constructor (props) {
+        super(props);
+        this.state = { // basically a JS obj
+            count : 0,
+        };
+    ```
+    * Use setState() to manipulate the state
+    ```javascript
+     <button id="addOneId" className="addsOneClass" 
+         onClick={ ()=>{
+             this.setState((prevState) => { // ( prev_state ) => { how_to_change }
+                 return { // return a JS obj
+                     count: prevState.count + 1,
+                 };
+             })
+         }}> 
+       +1
+     </button>
+    ```
   * Alternative setState Syntax
   * Summary
