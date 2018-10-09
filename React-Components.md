@@ -278,6 +278,12 @@ Agenda
             console.log(`add ${option}`);
             e.target.elements.option.value = '';
        }
+       ...
+       // in the form
+       <form onSubmit={this.addOption}>
+            <input type="text" name="option"></input>
+            <button>add option</button>
+       </form>
       ```
   * Method Binding
   * Component States
