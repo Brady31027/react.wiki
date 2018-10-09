@@ -157,7 +157,94 @@ Agenda
      ReactDOM.render(template, document.getElementById('app'));
     ```
   * Nesting Component
+    * Components can be nested
+    ```javascript
+     // encapsulate const template to another class -- App
+     class App extends React.Component {
+        render() {
+            return (
+                <div>
+                    <Header />
+                    <ToDoList />
+                    <Action />
+                </div>
+            );
+         }
+     }
+     ReactDOM.render(<App />, document.getElementById('app'));
+    ```
   * Component Props
+    * props are similar to HTML attributes
+    ```javascript
+      // caller (parent)
+      class App extends React.Component {
+           render() {
+               const title = "Prop Title"
+                   return (
+                       <div>
+                           <Header title={title}/> // pass a prop to its child class
+                           <ToDoList />
+                           <Action />
+                       </div>
+                   );
+          }
+     }
+   
+     // callee -- child class
+     class Header extends React.Component {
+        render () {
+            return (
+                <div>
+                    <h1>{this.props.title}</h1> // obtain the passing-in props
+                </div>
+            );
+         }
+     }
+    ```
+    * Refine our ToDoList component to ToDoList comp and ToDoItem comp
+      * Before refinement
+      ```javascript
+       class ToDoList extends React.Component {
+          render () {
+              return (
+                  <div>
+                      <ul>
+                          <li>item 1</li>
+                          <li>item 2</li>
+                          <li>item 3</li>
+                      </ul>
+                  </div>
+              );
+           }
+       }
+      ```
+      * After refinement
+      ```javascript
+       class ToDoList extends React.Component {
+           render () {
+               let list = this.props.list;
+               return (
+                  <div>
+                      <ul>
+                      {
+                          list.map((item, i) => {
+                              return <ToDoItem item={item} key={i}/>
+                          })
+                      }
+                     </ul>
+                 </div>
+              );
+           }
+       }
+
+       class ToDoItem extends React.Component {
+           render () {
+              return (
+                 <li>{this.props.item}</li>
+              );
+           }
+       }
+      ```
   * Events and Methods
   * Method Binding
   * Component States
