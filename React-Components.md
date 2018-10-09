@@ -286,6 +286,58 @@ Agenda
        </form>
       ```
   * Method Binding
+    * Problem of losing binding in class instance
+    ```javascript
+     class ToDoList extends React.Component {
+        getItemLength() {
+            let len = this.props.list.length; // error: Cannot read property 'props' of undefined
+            console.log(len);
+        }
+        render () {
+            let list = this.props.list;
+            return (
+                <div>
+                    <button onClick={this.getItemLength}>get item length</button>
+                    <ul>
+                    {
+                        list.map((item, i) => {
+                            return <ToDoItem item={item} key={i}/>
+                        })
+                    }
+                    </ul>
+                </div>
+            );
+         }
+     }
+    ```
+    * Analysis
+      * Example
+      ```javascript
+       const obj = {
+          i : 123,
+          get_i() {
+             return this.i;
+          }
+       }
+       console.log(obj.get_i()); // OK!
+
+       const get_i_ptr = obj.get_i;
+       console.log(get_i_ptr()); // NG! i is undefined
+      ```
+      * When we isolate the function from its context, we will lose the binding
+      * Similarly, when we use { this.getItemLength }, getItemLength can't access the component context
+    * Solution for the losing binding problem
+      * inline binding
+      ```javascript
+       <button onClick={this.getItemLength.bind(this)}>get item length</button>
+      ```
+      * bind functions in constructor
+      ```javascript
+       constructor(props) {
+           super(props);  // by inheriting the Comp (parent), we can access the Comp context
+           this.getItemLength = this.getItemLength.bind(this); // bind instance function to the Comp context
+       }
+      ```
   * Component States
   * Alternative setState Syntax
   * Summary
