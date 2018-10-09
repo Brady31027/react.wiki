@@ -246,6 +246,30 @@ Agenda
        }
       ```
   * Events and Methods
+    * How to create Component based event handler?
+      * Add event handlers which will be triggered by onClick evnet to the component
+      ```javascript
+       class Action extends React.Component {
+          pickOption() {
+              console.log('pick');
+          }
+          removeAllOption() {
+              console.log('remove all');
+          }
+          render () {
+              return (
+                  <div>
+                      <form>
+                           <input type="text" name="option"></input>
+                           <button>add option</button> // handle this later because we should use onSubmit here!
+                      </form>
+                      <button onClick={this.pickOption}>pick one option</button>
+                      <button onClick={this.removeAllOption}>remove all</button>
+                  </div>
+               );
+           }
+       }
+      ```
   * Method Binding
   * Component States
   * Alternative setState Syntax
