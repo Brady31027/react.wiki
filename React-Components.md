@@ -394,4 +394,19 @@ Agenda
      </button>
     ```
   * Alternative setState Syntax
+    * Directly pass the new state as a JS obj to setState
+    ```javascript
+      <button id="addOneId" className="addsOneClass" 
+           onClick={ ()=>{
+               // this.setState((prevState) => {
+               //     return {
+               //         count: prevState.count + 1,
+               //     };
+               // })
+               this.setState({count: this.state.count += 1})
+           }}> 
+        +1
+      </button>
+    ```
+    * This is an ASYNC way, so it is tricky. Avoid using this approach!
   * Summary
