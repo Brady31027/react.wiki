@@ -410,3 +410,8 @@ Agenda
     ```
     * This is an ASYNC way, so it is tricky. Avoid using this approach!
   * Summary
+    * Component is basically class in React
+    * Parent comp can pass props down to child comp
+    * For child comp, props are read-only
+    * Each comp can maintain its own states -- writable
+    * When props & states are changed, UI will be updated (re-render)
