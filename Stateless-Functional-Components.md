@@ -114,6 +114,19 @@ Agenda
            }
        }
       ```
+      * Further refinement
+      ```javascript
+       //increase(){
+       //    this.setState((prevState) => {
+       //        return { count: prevState.count + 1 };
+       //    });
+       //}
+       // Five lines reduces to three lines
+       // Attention! Explicit return statement need an extra pair of parenthesis () wrapping the function body      
+       increase(){
+          this.setState((prevState) => ({ count: prevState.count + 1 }));
+       }
+      ```
   * Default Props Value
     * Use defaultProps method
     ```javascript
