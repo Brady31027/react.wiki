@@ -1,45 +1,80 @@
 Agenda
   * State-less Functional Component
-    * Modulize our counter app into several components
+    * Modulize our counter app into several components and refine to stateless functional component
       * Title Component
-      ```javascript
-       class Title extends React.Component {
-           render(){
-               return (
-                   <div>
-                       <h1>This is Title</h1>
-                   </div>
-               );
-           }
-       }
-      ```
+        * Component based class
+        ```javascript
+         class Title extends React.Component {
+             render(){
+                 return (
+                     <div>
+                         <h1>This is Title</h1>
+                     </div>
+                 );
+             }
+         }
+        ```
+        * Stateless functional component
+        ```javascript
+         const Title = () => {
+             return (
+                 <div>
+                     <h1>This is Title</h1>
+                 </div>
+             );
+         }
+        ```
       * Counter Component
-      ```javascript
-       class Counter extends React.Component {
-           render () {
-               return (
-                   <div>
-                        <p>count: {this.props.count} </p>
-                   </div> 
-               );
-           }
-       }
-      ```
+        * Component based class
+        ```javascript
+         class Counter extends React.Component {
+             render () {
+                 return (
+                     <div>
+                          <p>count: {this.props.count} </p>
+                     </div> 
+                 );
+             }
+         }
+        ```
+        * Stateless functional component
+        ```javascript
+         const Counter = (props) => {
+             return (
+                 <div>
+                     <p>count: {props.count} </p>
+                 </div> 
+            );
+         }
+        ```
       * Actions Component
-      ```javascript
-       class Actions extends React.Component {
-           render () {
-               return (
-                    <div>
-                        // callback here!
-                        <button onClick={this.props.inc}>increase</button>
-                        <button onClick={this.props.dec} >decrease</button>
-                        <button onClick={this.props.res}>reset</button>
-                    </div>
-               );
-           }
-       }
-      ```
+        * Component based class
+        ```javascript
+         class Actions extends React.Component {
+             render () {
+                 return (
+                      <div>
+                          // callback here!
+                          <button onClick={this.props.inc}>increase</button>
+                          <button onClick={this.props.dec} >decrease</button>
+                          <button onClick={this.props.res}>reset</button>
+                      </div>
+                 );
+             }
+         }
+        ```
+        * Stateless functional component
+        ```javascript
+         const Actions = (props) => {
+             return (
+                 <div>
+                     <button onClick={props.inc}>increase</button>
+                     <button onClick={props.dec} >decrease</button>
+                     <button onClick={props.res}>reset</button>
+                 </div>
+             );
+         }
+        ```
       * Root Component
       ```javascript
        class App extends React.Component {
