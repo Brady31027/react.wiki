@@ -115,6 +115,19 @@ Agenda
        }
       ```
   * Default Props Value
+    * Use defaultProps method
+    ```javascript
+     const Title = (props) => {
+         return (
+             <div>
+                 <h1>{props.title}</h1>
+             </div>
+         );
+     }
+     Title.defaultProps = {
+         title: 'This is a default title'
+     }
+    ```
   * Removing Individual Item from a List
   * Lifecycle Methods
   * Saving and Loading Data
