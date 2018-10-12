@@ -162,6 +162,8 @@ Agenda
          return (
              <div>
                  <li>{props.option}</li>
+                 // in order to pass "option" back to callback function, -
+                 // we need to use arrow function instead of directly calling the callback
                  <button onClick={() => {
                      props.del(props.option);
                  }}>del</button>
