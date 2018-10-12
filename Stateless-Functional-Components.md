@@ -200,9 +200,26 @@ Agenda
       }
     ```
   * Saving and Loading Data
-    * Basic usage
+    * Basic usage of localStorage
       * localStorage.setItem(key, value)
       * localStorage.getItem(key)
       * localStorage.removeItem(key)
-    * Limitation
+    * Limitations of localStorage
       * Only works for string value data
+    * Basic usage of JSON
+      * JSON.stringify({JSON_EXPR})
+      * JSON.parse(JSON_OBJ)
+    * Example
+    ```javascript
+     componentDidMount() {
+        const countStr = localStorage.getItem("count");
+        const count = JSON.parse(countStr);
+        this.setState((prevState)=>({count: count}));
+     }
+     componentDidUpdate(prevProps, prevStates) {
+        if (prevStates.count != this.state.count) {
+            const json = JSON.stringify(this.state.count);
+            localStorage.setItem("count", json);
+        }
+     }
+    ```
