@@ -142,5 +142,46 @@ Agenda
      }
     ```
   * Removing Individual Item from a List
+    * Implement callback function
+    ```javascript
+     deleteOption(optionToBeDel){
+        this.setState((prevState) => ({
+            options: prevState.options.filter((option) => {
+                return option != optionToBeDel;
+            })
+        }))
+     }
+    ```
+    * Pass callback function pointer to sub-component
+    ```javascript
+     <Options options={this.state.options} del={this.deleteOption} />
+    ```
+    * Trigger callback function with parameters
+    ```javascript
+     const Option = (props) => {
+         return (
+             <div>
+                 <li>{props.option}</li>
+                 <button onClick={() => {
+                     props.del(props.option);
+                 }}>del</button>
+             </div>
+         );
+     }
+     const Options = (props) => {
+         return (
+             <div>
+                 {props.options.length > 0 && <p>Show some options</p>}
+                 <ul>
+                 {
+                     props.options.map((option) => { 
+                         return <Option key={option} option={option} del={props.del}/> 
+                     })
+                 }
+                 </ul>
+             </div>
+         );
+     }
+    ```
   * Lifecycle Methods
   * Saving and Loading Data
