@@ -200,3 +200,9 @@ Agenda
       }
     ```
   * Saving and Loading Data
+    * Basic usage
+      * localStorage.setItem(key, value)
+      * localStorage.getItem(key)
+      * localStorage.removeItem(key)
+    * Limitation
+      * Only works for string value data
