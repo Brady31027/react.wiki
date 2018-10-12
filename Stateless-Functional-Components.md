@@ -186,4 +186,17 @@ Agenda
      }
     ```
   * Lifecycle Methods
+    * https://reactjs.org/docs/state-and-lifecycle.html
+    ```javascript
+      componentDidMount(){
+          console.log('componentDidMount');
+      }
+      componentDidUpdate(prevProps, prevStates){
+          console.log('componentDidUpdate');
+          console.log(prevStates);
+      }
+      componentWillUnmount(){
+          console.log('componentWillUnmount');
+      }
+    ```
   * Saving and Loading Data
