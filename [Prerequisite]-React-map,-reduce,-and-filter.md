@@ -61,7 +61,7 @@ export default App;
    export default App;
   ```
 * What if we don't want to list every element in the array? 
-  * Use *filter* to conditionally display the elements we want
+  * Use **filter** to conditionally display the elements we want
   ```javascript
    import React, { Component } from 'react';
 
