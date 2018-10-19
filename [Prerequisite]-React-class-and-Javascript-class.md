@@ -36,7 +36,7 @@
  var me = new ReactDeveloper('AAA', 'BBB');
  console.log(me.getName());
  console.log(me.getJob());
-```javascript
+```
 
 * React class extends React.Component
 ```javascript
