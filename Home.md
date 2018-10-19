@@ -1,3 +1,6 @@
+## Javascript Basis before Learning React
+* [Agenda]()
+
 ## The Complete React Web Developer Course with Redux
 
 * [Setting up Your Environment](https://github.com/Brady31027/react/wiki/Setting-up-Your-Environment)
