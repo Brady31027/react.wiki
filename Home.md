@@ -7,7 +7,6 @@
 * [Map, Reduce, and Filter](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-map,-reduce,-and-filter)
 * [Import and Export](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-import-and-export)
 * [React Modules](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-modules)
-* [React HOC](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-HOC)
 * [De-Reference and Spreading](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-dereference-and-spread)
 * [Final Touching](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-final-touching)
 
