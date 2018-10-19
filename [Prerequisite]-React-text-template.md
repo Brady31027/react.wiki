@@ -1,5 +1,5 @@
 * Supported since ES6
-* Legacy way
+  * Legacy way
 ```javascript
  function getGreeting(what) {
    return 'Welcome to ' + what;
@@ -8,7 +8,7 @@
  console.log(greeting);
 ```
 
-* New way
+  * New way
 ```javascript
  function getGreeting(what) {
    return `Welcome to ${what}`;
