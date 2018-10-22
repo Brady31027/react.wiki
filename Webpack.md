@@ -38,6 +38,7 @@ Agenda
     ```json
      "scripts": {
        "build": "babel src/app.js --out-file=public/scripts/app.js --presets=env,react --watch"
+       # "build": "babel src\\app.js --out-file=public\\scripts\\app.js --presets=env,react --watch" (windows)
      },
     ```
     * How to trigger babel commands
@@ -60,8 +61,88 @@ Agenda
     ```sh
      yarn run serve
     ```
-    
 * Install & Config Webpack
+  * Install webpack
+    * on Mac
+    ```sh
+     yarn add webpack@3.1.0
+    ```
+    * on Windows
+    ```sh
+     npm install webpack@3.1.0
+    ```
+  * Setup scripts in packages.json
+    * before webpack (use Windows as an example)
+    ```json
+     "scripts": {
+       "serve": "live-server public/",
+       # if running on Mac, change \\ to /
+       "build": "babel src\\app.js --out-file=public\\scripts\\app.js --presets=env,react --watch"
+     },
+    ```
+    * after webpack
+      * Install babel-loader for webpack
+      ```sh
+       npm install babel-loader@7.1.1  (we can use yarn add ... on Mac as well)
+      ```
+      * Install babel-core for webpack
+      ```sh
+       npm install babel-core@6.25.0
+      ```
+      * Install react and react-dom locally
+      ```sh
+       npm install react@15.6.1
+       npm install react-dom@15.6.1
+      ```
+      * Create webpack.config.js (same level as package.json)
+      ```javascript
+       const path = require('path');
+
+       module.exports = {
+           entry: './src/app.js',
+           output: {
+               path: path.join(__dirname, 'public'),
+               filename: 'bundle.js'
+           },
+           module: {
+               rules: [
+                   {
+                       loader: 'babel-loader',
+                       test: /\.js$/,
+                       exclude: /node_modules/
+                   }
+               ]
+           }
+       }
+      ```
+      * Modify package.json
+      ```json
+       "scripts": {
+         "serve": "live-server public/",
+         "build": "webpack --watch",
+         "build-babel": "babel src\\app.js --out-file=public\\scripts\\app.js --presets=env,react --watch"
+       },
+      ```
+      * Create .babelrc in order to setup the presets
+      ```json
+       {
+          "presets": ["env", "react"]
+       }
+      ```
+      * Remove public/scripts/  (no need to use this folder because we have bundle.js)
+      * Link bundle.js only in index.html
+      ```html
+       <body>
+         This is Section 2
+         <div id="app"></div>
+         <script src="./bundle.js"></script>
+       </body>
+      ```
+      * Link React and ReactDOM in app.js because we've removed all the CDN links
+      ```javascript
+       import React from 'react';
+       import ReactDOM from 'react-dom';
+      ```
 * ES6 Import & Export
 * Default Export
 * Import NPM Modules
