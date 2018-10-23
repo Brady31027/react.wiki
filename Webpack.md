@@ -144,6 +144,52 @@ Agenda
        import ReactDOM from 'react-dom';
       ```
 * ES6 Import & Export
+  * Simple example
+    * util.js
+    ```javascript
+     console.log('util is running');
+    ```
+    * app.js
+    ```javascript
+     import './util.js';
+
+     console.log('app is running');
+    ```
+    * Webpack build log
+    ```sh
+     Hash: e3a85827e3f77f81f69e
+     Version: webpack 3.1.0
+     Time: 52ms
+     Asset     Size  Chunks             Chunk Names
+     bundle.js  2.69 kB       0  [emitted]  main
+     [0] ./src/app.js 68 bytes {0} [built]
+     [1] ./src/util.js 46 bytes {0} [built]
+    ```
+    * output
+    ```sh
+     util is running
+     app is running
+    ```
+  * Let's add a function in util.js and try to call it from app.js
+    * Two types of exports -- default export and named export
+      * named export
+       ```javascript
+        export { function_name };  // {} is a export reference, not a JS obj, so we can't use {AAA:BBB}
+       ```
+    * Every file can have multiple named exports but only one default export
+    * util.js
+    ```javascript
+     console.log('util is running');
+     const square = (x) => x * x;
+     export {square};
+    ```
+    * app.js
+    ```javascript
+     // since we use named export in util.js, the import obj must have the same name
+     import {square} from './util.js';
+     console.log('app is running');
+     console.log(square(10));
+    ```
 * Default Export
 * Import NPM Modules
 * Setup Babel with Webpack
