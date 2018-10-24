@@ -190,7 +190,70 @@ Agenda
      console.log('app is running');
      console.log(square(10));
     ```
+  * We can export multiple named objs
+    * util.js
+     ```javascript
+      console.log('util is running');
+
+      const square = (x) => x * x;
+      const add = (x, y) => x + y;
+
+      export {square, add};
+     ```
+    * app.js
+     ```javascript
+      import {square, add} from './util.js'; // order isn't matter
+
+      console.log('app is running');
+      console.log(square(10));
+      console.log(add(3, 4));
+     ```
+  * in-line export
+   ```javascript
+    console.log('util is running');
+
+    export const square = (x) => x * x;
+    export const add = (x, y) => x + y;
+   ```
 * Default Export
+  * We can only have **one** default export
+  * Set to default via "as default" during export
+   ```javascript
+    console.log('util is running');
+
+    const square = (x) => x * x;
+    const add = (x, y) => x + y;
+    const sub = (x, y) => x - y;
+
+    export {square, add, sub as default};
+   ```
+  * import default export in front of named export, supports arbitrary naming 
+   ```javascript
+    import sub_default, {square, add} from './util.js';
+
+    console.log('app is running');
+    console.log(square(10));
+    console.log(add(3, 4));
+    console.log(sub_default(13, 4));
+   ```
+  * We can't do the regular inline default export unless we skip the declaration
+   ```javascript
+    console.log('util is running');
+
+    export const square = (x) => x * x;
+    export const add = (x, y) => x + y;
+    // export default const sub = (x, y) => x - y; // NG!
+    const sub = (x, y) => x - y; 
+    export default sub; // OK!
+   ```
+   ```javascript
+    console.log('util is running');
+
+    export const square = (x) => x * x;
+    export const add = (x, y) => x + y;
+
+    export default (x, y) => x - y; // OK!
+   ```
 * Import NPM Modules
 * Setup Babel with Webpack
 * One Component Per File
