@@ -368,6 +368,8 @@ Agenda
   * Advantages
     * We don't have to run two terminal consoles anymore
     * What we have to do now
-      * yarn run build
-      * yarn run serve
+     ```sh
+      yarn run build
+      yarn run serve
+     ```
 * ES6 Class Properties
