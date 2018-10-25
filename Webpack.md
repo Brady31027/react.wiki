@@ -236,7 +236,7 @@ Agenda
     console.log(add(3, 4));
     console.log(sub_default(13, 4));
    ```
-  * We can't do the regular inline default export unless we skip the declaration
+  * We can't do the regular inline default export unless we skip the declaration -> **no expression, only obj!**
    ```javascript
     console.log('util is running');
 
@@ -309,6 +309,28 @@ Agenda
       }
      ```
 * One Component Per File
+  * Separate each component, using Actions.js as an example
+    * import react for each component
+    * export this component
+     ```javascript
+      import React from 'react';
+
+      const Actions = (props) => {
+          return (
+              <div>
+                  <button onClick={props.inc}>increase</button>
+                  <button onClick={props.dec} >decrease</button>
+                  <button onClick={props.res}>reset</button>
+              </div>
+          );
+      }
+
+      export default Actions;
+     ```
+    * import each component in the root component
+     ```javascript
+      import Actions from './components/Actions';
+     ```
 * Source Map with Webpack
 * Webpack Dev Server
 * ES6 Class Properties
