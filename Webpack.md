@@ -373,3 +373,5 @@ Agenda
       yarn run serve
      ```
 * ES6 Class Properties
+  * Skip this section because it's only in stage2
+    * https://babeljs.io/docs/en/babel-plugin-proposal-class-properties
