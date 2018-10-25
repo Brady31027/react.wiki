@@ -255,6 +255,21 @@ Agenda
     export default (x, y) => x - y; // OK!
    ```
 * Import NPM Modules
+  * Use validator as an example
+    * https://www.npmjs.com/package/validator 
+  * Install
+    * npm install validator@8.0.0
+  * Import validator
+   ```javascript
+    import validator from 'validator';
+   ```
+  * Use the imported module
+   ```javascript
+    import validator from 'validator';
+
+    const valid = validator.isEmail('aaa@bb.cc');
+    console.log(valid);
+   ```
 * Setup Babel with Webpack
 * One Component Per File
 * Source Map with Webpack
