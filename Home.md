@@ -15,7 +15,7 @@
 * [React Components](https://github.com/Brady31027/react/wiki/React-Components)
 * [Stateless Functional Components](https://github.com/Brady31027/react/wiki/Stateless-Functional-Components)
 * [Webpack](https://github.com/Brady31027/react/wiki/Webpack)
-* Using a Third-Party Component
+* [Using a Third-Party Component](https://github.com/Brady31027/react/wiki/Using-a-Third-Party-Component)
 * Styling React
 * React-Router
 * Redux
