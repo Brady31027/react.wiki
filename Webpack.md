@@ -272,7 +272,42 @@ Agenda
     const valid = validator.isEmail('aaa@bb.cc');
     console.log(valid);
    ```
+  * Use react and react-dom as examples -- like we did before
+   ```sh
+     npm install react@15.6.1
+     npm install react-dom@15.6.1
+   ```
 * Setup Babel with Webpack
+  * If we use Webpack to build our code, we MUST let Webpack know how to build them
+    * E.g. How does Webpack know to use Babel to translate ES6 code to ES5 standard? -- module::rules
+     ```sh
+      npm install babel-core@6.25.0
+      npm install babel-loader@7.1.1
+     ```
+     ```javascript
+      module.exports = {
+           entry: './src/app.js',
+           output: {
+               path: path.join(__dirname, 'public'),
+               filename: 'bundle.js'
+           },
+           module: {
+               rules: [
+                   {
+                       loader: 'babel-loader',
+                       test: /\.js$/,
+                       exclude: /node_modules/
+                   }
+               ]
+           }
+       }
+     ```
+    * How does Babel know which presets to use? -- .babelrc
+     ```json
+      {
+         "presets": ["env", "react"]
+      }
+     ```
 * One Component Per File
 * Source Map with Webpack
 * Webpack Dev Server
