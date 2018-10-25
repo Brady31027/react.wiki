@@ -332,5 +332,42 @@ Agenda
       import Actions from './components/Actions';
      ```
 * Source Map with Webpack
+  * Since we've packed everything into a bundle.js file, it's hard for us to backtrace if there is a bug
+  * Solution is to use source map -- modify **webpack.confing.js**
+  ```json
+   devtool: 'cheap-module-eval-source-map'
+  ```
 * Webpack Dev Server
+  * There is nothing wrong with the live-server, but webpack-dev-server will be more convenient for us
+  * Install webpack-dev-server
+   ```sh
+    npm install webpack-dev-server@2.5.1
+   ```
+  * Modify **webpack.config.js** to tell webpack where the public assets are
+   ```javascript
+    devServer: {
+        contentBase:  path.join(__dirname, 'public')
+    }
+   ``` 
+  * Modify **package.json**
+    * Legacy setting
+     ```json
+      "scripts": {
+          "serve": "live-server public/",
+          "build": "webpack  --watch",
+          "build-babel": "babel src\\app.js --out-file=public\\scripts\\app.js --presets=env,react --watch"
+      },
+     ```
+    * New setting
+     ```json
+      "scripts": {
+          "build": "webpack",
+          "serve": "webpack-dev-server" 
+      },
+     ```
+  * Advantages
+    * We don't have to run two terminal consoles anymore
+    * What we have to do now
+      * yarn run build
+      * yarn run serve
 * ES6 Class Properties
