@@ -258,7 +258,9 @@ Agenda
   * Use validator as an example
     * https://www.npmjs.com/package/validator 
   * Install
-    * npm install validator@8.0.0
+   ```sh
+    npm install validator@8.0.0
+   ```
   * Import validator
    ```javascript
     import validator from 'validator';
