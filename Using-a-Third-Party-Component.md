@@ -119,5 +119,3 @@ Agenda
           onRequestClose={props.unpick}
       >
      ```
-  
-* Refactoring Stateless Component
