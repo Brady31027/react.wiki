@@ -17,7 +17,7 @@
 * [Webpack](https://github.com/Brady31027/react/wiki/Webpack)
 * [Using a Third-Party Component](https://github.com/Brady31027/react/wiki/Using-a-Third-Party-Component)
 * Styling React
-* React-Router
+* [React-Router](https://github.com/Brady31027/react/wiki/React-Router)
 * Redux
 * React with Redux
 * Testing Your Application
