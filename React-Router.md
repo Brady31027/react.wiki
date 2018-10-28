@@ -12,7 +12,7 @@ Agenda
    ```javascript
     import {BrowserRouter, Route} from 'react-router-dom';
    ```
-  * Create some component for routing
+  * Create some components to test routing function
    ```javascript
     const HomePage = () => (
         <div>
