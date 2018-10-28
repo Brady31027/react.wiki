@@ -205,4 +205,9 @@ Agenda
    ```
   * Move every page view to an isolated component
 * Query Strings and URL Parameters
+  * We can pass props between components even if the are bundled with NavLink
+  * How can we route between dynamic urls, for example, if we want to edit certain products, their urls be like...
+    * /edit/123
+    * /edit/456
+    * /edit/789
 * Router for Portfolio Site
