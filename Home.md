@@ -18,7 +18,7 @@
 * [Using a Third-Party Component](https://github.com/Brady31027/react/wiki/Using-a-Third-Party-Component)
 * Styling React
 * [React-Router](https://github.com/Brady31027/react/wiki/React-Router)
-* Redux
+* [Redux](https://github.com/Brady31027/react/wiki/Redux)
 * React with Redux
 * Testing Your Application
 * Deploying Your Apps
