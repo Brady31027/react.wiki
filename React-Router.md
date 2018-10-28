@@ -210,4 +210,24 @@ Agenda
     * /edit/123
     * /edit/456
     * /edit/789
+  * Solution
+    * Fix the location of the output bundle.js in index.html
+     ```html
+      <script src="/bundle.js"></script> <!--OK-->
+      <script src="./bundle.js"></script> <!--NG-->
+     ```
+    * Edit dynamic routing rules
+     ```javascript
+      <Route path="/edit/:id" component={EditPage}/>
+     ```
+    * Implement EditPage component -- **props.match.params.id**
+     ```javascript
+      const EditPage = (props) => {
+         return (
+            <div>
+                This is Edit Page : {props.match.params.id}
+            </div>
+         );
+      };
+     ```
 * Router for Portfolio Site
