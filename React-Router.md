@@ -51,7 +51,7 @@ Agenda
      ```sh
       Cannot GET /create
      ```
-  * Enable Client side routing -- **historyApiFallback**
+  * Tell Webpack that we will handle the URL by ourselves -- modify webpack.config.js -- **historyApiFallback**
    ```javascript
     devServer: {
         contentBase:  path.join(__dirname, 'public'),
@@ -59,7 +59,150 @@ Agenda
     }
    ```
 * Setting up a 404
+  * Import -- import Switch from react-route-dom
+   ```javascript
+    import {BrowserRouter, Route, Switch} from 'react-router-dom';
+   ```
+  * Define 404 page
+   ```javascript
+    const NotFoundPage = () => (
+        <div>
+            404! Page not found!
+        </div>
+    );
+   ```
+  * Modify routing rules (replace div with **Switch**)
+   ```javascript
+    const routes = (
+        <BrowserRouter>
+            <Switch>
+                <Route path='/' component={HomePage} exact={true}/>
+                <Route path='/create' component={CreatePage}/>
+                <Route path='/edit' component={EditPage}/>
+                <Route path='/help' component={HelpPage}/>
+                <Route component={NotFoundPage}/>
+            </Switch>
+        </BrowserRouter>
+    );
+   ```
 * Linking Between Routes
+  * How do we switch pages by events such as clicking a tab or a button?
+    * Server-side routing -- by using anchor tag. i.e. href ...
+    * Client-side routing -- by using Link tag in react-router-dom
+  * Example
+   ```javascript
+    const NotFoundPage = () => (
+        <div>
+            404! Page not found!
+            <br />
+            <a href="/">Go Home by server-side rendering</a>
+            <br />
+            {
+                // note: import {Link} from 'react-router-dom';
+            }
+            <Link to="/">Go Home by client-side rendering</Link>
+        </div>
+    );
+   ```
+  * Wrapping up the code
+   ```javascript
+    const Header = () => (
+        <div>
+            <h1> This is Header</h1>
+            <Link to="/">Home</Link>
+            <Link to="/create">Create</Link>
+            <Link to="/edit">Edit</Link>
+            <Link to="/help">Help</Link>
+        </div>
+    );
+
+    const Footer = () => (
+        <div>
+            <h1>This is Footer</h1>
+        </div>
+    );
+
+    const routes = (
+        <BrowserRouter>
+            <div>
+                <Header />
+                <Switch>
+                    <Route path='/' component={HomePage} exact={true}/>
+                    <Route path='/create' component={CreatePage}/>
+                    <Route path='/edit' component={EditPage}/>
+                    <Route path='/help' component={HelpPage}/>
+                    <Route component={NotFoundPage}/>
+                </Switch>
+                <Footer />
+            </div>
+        </BrowserRouter>
+    );
+   ```
+  * NavLink vs. Link
+    * NavLink is basically the same as Link, but it supports more properties such as activeClassName
+    * Reference: https://github.com/ReactTraining/react-router/blob/master/packages/react-router-dom/docs/api/NavLink.md
+    * Quickly setup a SCSS environment for testing
+      * Install
+       ```sh
+        npm install node-sass@4.9.4
+        npm install css-loader@0.28.4
+        npm install sass-loader@6.0.6
+        npm install style-loader@0.18.2
+       ```
+      * Modify webpack.config.js to support css and scss
+       ```javascript
+        {
+            test: /\.s?css$/,
+            use: [
+                'style-loader',
+                'css-loader',
+                'sass-loader'
+            ]
+        }
+       ```
+      * Create ./styles/_base.scss
+       ```css
+        .tab-selected {
+            font-weight: bold;
+        }
+       ```
+      * Import _base.scss
+       ```javascript
+        import './styles/_base.scss';
+       ```
+    * Refine routing code via NavLink
+     ```javascript
+      const Header = () => (
+          <div>
+              <h1> This is Header</h1>
+              <NavLink to="/" activeClassName="tab-selected" exact={true}>Home</NavLink>
+              <NavLink to="/create" activeClassName="tab-selected">Create</NavLink>
+              <NavLink to="/edit" activeClassName="tab-selected">Edit</NavLink>
+              <NavLink to="/help" activeClassName="tab-selected">Help</NavLink>
+          </div>
+      );
+     ```
 * Organizing Our Routes
+  * First is to move router out from app.js to routes/AppRouter.js
+  * Export AppRouter component
+   ```javascript
+    const AppRouter = () => (
+        <BrowserRouter>
+            <div>
+                <Header />
+                <Switch>
+                    <Route path='/' component={HomePage} exact={true}/>
+                    <Route path='/create' component={CreatePage}/>
+                    <Route path='/edit' component={EditPage}/>
+                    <Route path='/help' component={HelpPage}/>
+                    <Route component={NotFoundPage}/>
+                </Switch>
+                <Footer />
+            </div>
+         </BrowserRouter>
+     );
+     export default AppRouter;
+   ```
+  * Move every page view to an isolated component
 * Query Strings and URL Parameters
 * Router for Portfolio Site
