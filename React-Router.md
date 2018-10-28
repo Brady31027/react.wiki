@@ -27,7 +27,7 @@ Agenda
     );
    ```
   * Define our own routing rules
-    * BrowserRoute expect one root as its child, so we have to use div to wrap all the routing rules
+    * BrowserRoute expects one root as its child, so we have to use div to wrap all the routing rules
     * For each routing rule, pattern is like \<Route path=... component=... /\>
      ```javascript    
       const routes = (
