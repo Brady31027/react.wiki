@@ -231,3 +231,89 @@ Agenda
       };
      ```
 * Router for Portfolio Site
+  * Summarize the aforementioned techniques and build a portfolio site
+    * Home Page
+      * display the landing page
+      * url: /
+       ```javascript
+        const HomePage = () => (
+            <div>
+                <p>This is Landing Page</p>
+            </div>
+        );
+       ```
+    * Portfolio Page
+      * display a predefined items
+      * url: /portfolio
+       ```javascript
+        const PortfolioPage = () => {
+            const items = ['item1','item2', 'item3'];
+            return (
+                <div>
+                    <p>This is Portfolio Page</p>
+                    <ul>
+                    {
+                        items.map( (item) => {
+                            const dst = `/portfolio/${item}`;
+                            return (             
+                                <li key={item}><Link to={dst}>{item}</Link></li>
+                            ); 
+                        })
+                    }
+                    </ul>
+                </div>
+            );
+        };
+       ```
+    * Item Page
+      * display a certain item
+      * url: /portfolio/123
+       ```javascript
+        const ItemPage = (props) => {
+            return (
+                <div>
+                    <p>This is Item Page : {props.match.params.id}</p>
+                </div>
+            );
+        };
+       ```
+    * Contact Page
+      * display the contact info
+      * url: /contact
+       ```javascript
+        const ContactPage = () => (
+            <div>
+                <p>This is Contact Page</p>
+            </div>
+        );
+       ```
+    * 404 Page
+      * display 404 page if the url doesn't match any rule
+       ```javascript
+        const NotFoundPage = () => (
+            <div>
+                <p>404! Page not found!</p>
+                <br />
+                <Link to="/">Go Home</Link>
+            </div>
+        );
+       ```
+    * Routing rules
+     ```javascript
+      const AppRouter = () => {
+          return (
+              <BrowserRouter>
+                  <div>
+                      <Header />
+                      <Switch>
+                          <Route path="/" component={HomePage} exact={true}/>
+                          <Route path="/portfolio" component={PortfolioPage} exact={true}/>
+                          <Route path="/portfolio/:id" component={ItemPage}/>
+                          <Route path="/contact" component={ContactPage}/>
+                          <Route component={NotFoundPage}/>
+                      </Switch>
+                  </div>
+              </BrowserRouter>
+          );
+      };
+     ```
