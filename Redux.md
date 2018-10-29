@@ -121,6 +121,7 @@ Agenda
     store.dispatch({type: "INC", increaseBy: 100}); // 101
    ```
 * ES6 Object Destructuring
+  * [recap](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-dereference-and-spread)
   * Destruct data in the same level
    ```javacript
     const AAA = {
