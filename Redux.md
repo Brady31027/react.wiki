@@ -1,7 +1,87 @@
 Agenda
-
+* What is Redux
+  * Redux is a state management tool which is very useful when the relationship between every component is complicated
+    * It's not easy to control the data flow by using states and props
+    * If there is a state pool which can store every state, things will be much more convenient
+  * Three principles of Redux
+    * Single source of truth
+      * The state of your whole application is stored in an object tree within a single store
+    * State is read-only
+      * The only way to change the state is to emit an action which is an object describing what happened
+    * Changes are made with pure functions
+      * To specify how the state tree is transformed by actions, you write pure reducers
 * Setup Redux
+  * Reference: https://redux.js.org/
+  * Create playground/redux-101.js to test
+    * Need to change webpack.config.js
+     ```javascript
+      entry: './src/playground/redux-101.js'
+     ```
+  * Install
+   ```sh
+    npm install redux@3.7.2
+   ```
+  * Create a store to keep tracking the states
+   ```javascript
+    import {createStore} from 'redux';
+
+    // state is init with {count: 0}
+    const store = createStore((state = {count: 0}) => {
+        return state;
+    });
+
+    console.log(store.getState()); // {count: 0}
+   ```
 * Dispatch Actions
+  * Action is the only way to change the states in redux store
+  * We can use store.dispatch to emit an action and handle the corresponding state changes in store
+   ```javascript
+    const store = createStore((state = {count: 0}, action) => {
+        if (action.type === "INC") {
+            // return an obj
+            return {
+                count: state.count + 1
+            };   
+        } else {
+            return state;
+        }
+    });
+
+    console.log(store.getState()); // {count: 0}
+    store.dispatch({type: "INC"}); // send an action
+    console.log(store.getState()); // {count: 1}
+   ```
+  * We can use switch ... case expression to refine our code
+   ```javascript
+    const store = createStore((state = {count: 0}, action) => {
+        switch (action.type) {
+            case "INC":
+                return {
+                    count: state.count + 1
+                };
+            case "DEC":
+                return {
+                    count: state.count - 1
+                };
+            case "RES":
+                return {
+                    count: 0
+                };
+            default:
+                return state;
+        }
+    });
+
+    console.log(store.getState()); // 0
+    store.dispatch({type: "INC"});
+    store.dispatch({type: "INC"});
+    store.dispatch({type: "INC"});
+    console.log(store.getState()); // 3
+    store.dispatch({type: "DEC"});
+    console.log(store.getState()); // 2
+    store.dispatch({type: "RES"});
+    console.log(store.getState()); // 0
+   ```
 * Subscribe and Dynamic Actions
 * ES6 Object Destructuring
 * ES6 Array Destructuring
