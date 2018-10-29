@@ -121,7 +121,49 @@ Agenda
     store.dispatch({type: "INC", increaseBy: 100}); // 101
    ```
 * ES6 Object Destructuring
+  * Destruct data in the same level
+   ```javacript
+    const AAA = {
+        first_name: 'AAA',
+        last_name: 'BBB',
+        body_spec: {
+            height: 180,
+            weight: 80 
+        }
+    };
+    const {first_name, last_name} = AAA;
+    const {height, weight} = AAA.body_spec;
+
+    console.log(`${first_name} ${last_name} is ${height} ${weight}`); // AAA BBB is 180 80
+   ```
+  * Rename after destructuring
+   ```javascript
+    const {first_name: fName, last_name: lName} = AAA;
+   ```
+  * Set default value for destructuring
+   ```javascript
+    const {first_name = "Unknown", last_name: lName} = AAA;
+   ```
+  * Combine rename and default value together
+   ```javascript
+    const {first_name: fName = "Unknown", last_name: lName} = AAA;
+   ```
 * ES6 Array Destructuring
+  * Destruct in order
+   ```javascript
+    const AAA = ['1', '2', '3', '4', '5'];
+    const [first, second, third, fourth, fifth] = AAA;
+    console.log(`${second} ${fourth}`); // 2 4
+
+    const [, , third2, , fifth2] = AAA;
+    console.log(`${third2} ${fifth2}`); // 3 5
+   ```
+  * Set default value after destructuring
+   ```javascript
+    const AAA = ['1', '2', '3', '4', '5'];
+    const [, , , , , sixth = '6'] = AAA;
+    console.log(`${sixth}`); // 6
+   ```
 * Refactoring and Organizing
 * Reducers
 * Working with Multiple Reducers
