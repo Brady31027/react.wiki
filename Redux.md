@@ -83,6 +83,43 @@ Agenda
     console.log(store.getState()); // 0
    ```
 * Subscribe and Dynamic Actions
+  * From the above example, we use store.getState() to dump the updated states
+    * If the state is changed frequently, we need to call getState() multiple times -- ANNOYING!
+  * A better approach is to subscribe the states, once the state is changed, we will get notification
+   ```javascript
+    store.subscribe(() => {
+        console.log(store.getState());
+    });
+   ```
+  * If we want to unsubscribe the updates, call it twice
+   ```javascript
+    const unsubscribe = store.subscribe(() => {
+        console.log(store.getState());
+    });
+
+    store.dispatch({type: "INC"});
+    store.dispatch({type: "INC"});
+    store.dispatch({type: "INC"});
+    store.dispatch({type: "DEC"});
+
+    unsubscribe();
+
+    store.dispatch({type: "RES"}); // we won't get this updates
+   ```
+  * How to pass parameters to store (or reducer)
+   ```javascript
+    switch (action.type) {
+        case "INC":
+            const increaseBy = action.increaseBy? action.increaseBy: 1;
+            return {
+                count: state.count + increaseBy
+            };
+        // ...
+    }
+    // ...
+    store.dispatch({type: "INC"}); // 1
+    store.dispatch({type: "INC", increaseBy: 100}); // 101
+   ```
 * ES6 Object Destructuring
 * ES6 Array Destructuring
 * Refactoring and Organizing
