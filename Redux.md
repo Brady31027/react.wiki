@@ -165,6 +165,34 @@ Agenda
     const [, , , , , sixth = '6'] = AAA;
     console.log(`${sixth}`); // 6
    ```
+* Spreading Objects
+  * Install
+   ```sh
+    npm install babel-plugin-transform-object-rest-spread
+   ```
+  * Modify .babelrc
+   ```javascript
+    {
+      "presets": ["env", "react"],
+      "plugins": [
+          "transform-object-rest-spread"
+      ]
+    }
+   ```
+  * Usage
+   ```javascript
+    const user = {
+        name: 'aaa',
+        age: 30,
+        gender: 'male'
+    }
+    console.log({...user});
+   ```
+  * Overwrite data member in an object while spreading
+   ```javascript
+    console.log({...user, age: 20}); // OK to overwrite age
+    console.log({age: 40, ...user}); // NG to overwrite age
+   ``` 
 * Refactoring and Organizing
   * Replace actions (i.e. store.dispatch( { JS_OBJ } ) ) with action generators to avoid typo
    ```javascript
@@ -339,9 +367,94 @@ Agenda
      ```javascript
       store.dispatch(removeExpense({id: item1.expense.id}));
      ```
-
-* ES6 Spread Operator in Reducers
-* Spreading Objects
-* Wrap up Our Reducers 
+  * Edit an expense
+    * Implement Actions
+     ```javascript
+      const editExpense = (id, updated) => {
+        if (id) {
+          return {
+            type: "EDIT_EXPENSE",
+            id: id,
+            updated: updated      
+          }
+        }
+      };
+     ```
+    * Implement Reducers
+     ```javascript
+      case 'EDIT_EXPENSE':
+         return state.map((item) => {
+             if (item.id === action.id) {
+                 // leverage ES6 object spreading
+                 return {...item, ...action.updated};
+             } else {
+                 return item;
+             }
+        })
+     ```
+    * Caller
+     ```javascript
+      store.dispatch(editExpense(item2.expense.id, {amount: 150000}));
+     ```
+* Wrap up Our Reducers
+  * Filter related Actions
+   ```javascript
+    const setTextFilter = (text = '') => {
+        return {
+            type: "SET_TEXT_FILTER",
+            text: text 
+        };
+    };
+    const setSortByDate = () => {
+        return {
+            type: "SET_SORT_BY_DATE",
+            sortBy: 'date'
+        };
+    };
+    const setSortByAmount = () => {
+        return {
+            type: "SET_SORT_BY_AMOUNT",
+            sortBy: 'amount'
+        };
+    };
+    const setStartDate = (date = 0) => {
+        return {
+            type: "SET_START_DATE",
+            startDate: date
+        };
+    };
+    const setEndDate = (date = 0) => {
+        return {
+            type: "SET_END_DATE",
+            endDate: date
+        };
+    };
+   ```
+  * Filter related Reducers
+   ```javacript
+    const filtersReducer = (state = FilterDefaultState, action) => {
+        switch(action.type) {
+            case 'SET_TEXT_FILTER':
+                return {...state, text: action.text};
+            case 'SET_SORT_BY_DATE':
+            case 'SET_SORT_BY_AMOUNT':
+                return {...state, sortBy: action.sortBy };
+            case 'SET_START_DATE':
+                return {...state, startDate: action.startDate};
+            case 'SET_END_DATE':
+                return {...state, endDate: action.endDate};
+            default:
+                return state;
+        }
+    }
+   ```
+  * Filter related callers
+   ```javascript
+    store.dispatch(setTextFilter('Coffee'));
+    store.dispatch(setSortByDate());
+    store.dispatch(setSortByAmount());
+    store.dispatch(setStartDate(111));
+    store.dispatch(setEndDate(222));
+   ``` 
 * Filtering Redux Data
 * Sorting Redux Data
