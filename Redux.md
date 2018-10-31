@@ -123,7 +123,7 @@ Agenda
 * ES6 Object Destructuring
   * [Recap](https://github.com/Brady31027/react/wiki/%5BPrerequisite%5D-React-dereference-and-spread)
   * Destruct data in the same level
-   ```javacript
+   ```javascript
     const AAA = {
         first_name: 'AAA',
         last_name: 'BBB',
