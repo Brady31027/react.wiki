@@ -166,6 +166,32 @@ Agenda
     console.log(`${sixth}`); // 6
    ```
 * Refactoring and Organizing
+  * Replace actions (i.e. store.dispatch( { JS_OBJ } ) ) with action generators to avoid typo
+   ```javascript
+    // action generators
+    const increase = (payload = {}) => {
+        return (
+            {
+                type: "INC",
+                increaseBy: payload.increaseBy? payload.increaseBy: 1
+            }
+        );
+    }
+    // ...
+    store.dispatch(increase({increaseBy: 100})); // 100
+    store.dispatch(increase()); // 10
+   ```
+  * We can destructure the payload furthermore
+   ```javascript
+    const increase = ( {increaseBy = 1} = {}) => {
+        return (
+            {
+                type: "INC",
+                increaseBy: increaseBy
+            }
+        );
+    }
+   ```
 * Reducers
 * Working with Multiple Reducers
 * ES6 Spread Operator in Reducers
