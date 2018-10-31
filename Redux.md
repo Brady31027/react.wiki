@@ -431,7 +431,7 @@ Agenda
     };
    ```
   * Filter related Reducers
-   ```javacript
+   ```javascript
     const filtersReducer = (state = FilterDefaultState, action) => {
         switch(action.type) {
             case 'SET_TEXT_FILTER':
