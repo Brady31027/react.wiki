@@ -193,6 +193,25 @@ Agenda
     }
    ```
 * Reducers
+  * Separate Reducer from Store
+   ```javascript
+    const Reducer = (state = {count: 0}, action) => {
+        switch (action.type) {
+            case "INC":
+                return {
+                    count: state.count + action.increaseBy
+                };
+            // ...
+            default:
+                return state;
+        }
+    }
+
+    const store = createStore(Reducer);
+   ```
+  * Two principles
+    * Reducers are pure functions
+    * Never change states and actions directly
 * Working with Multiple Reducers
 * ES6 Spread Operator in Reducers
 * Spreading Objects
