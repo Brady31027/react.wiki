@@ -213,6 +213,74 @@ Agenda
     * Reducers are pure functions
     * Never change states and actions directly
 * Working with Multiple Reducers
+  * Most of the time, there will be tons of states for an application. We need multiple Reducers to manage these states
+  * For example, to develop an expensify app, we need the following states
+   ```javascript
+    const demoState = {
+        expenses: [{
+            id: 'ccc',
+            desc: 'bbb',
+            note: 'aaa',
+            amount: 123,
+            createdAt: 0
+        }],
+        filters: {
+            text: 'rent',
+            sortBy: 'amount',
+            startDate: undefined,
+            endDate: undefined
+        }
+    };
+   ```
+  * We will create two reducers, one for the expenses state, the other is for the filters states
+    * ExpenseReducer
+     ```javascript
+      const ExpenseDefaultState = [];
+      const expensesReducer = (state = ExpenseDefaultState, action) => {
+          switch(action.type) {
+              case ADD_EXPENSE:
+              case REMOVE_EXPENSE:
+              case EDIT_EXPENSE:
+              default:
+                  return state;
+          }
+      }
+     ```
+    * FilterReducer
+     ```javascript
+      const FilterDefaultState = {
+          text: "rent",
+          sortBy: "amount",
+          startDate: undefined,
+          endDate: undefined,
+      };
+      const filtersReducer = (state = FilterDefaultState, action) => {
+          switch(action.type) {
+              case SET_TEXT_FILTER:
+              case SET_SORT_BY_DATE:
+              case SET_SORT_BY_AMOUNT:
+              case SET_START_DATE:
+              case SET_END_DATE:
+              default:
+                  return state;
+          }
+      }
+     ```
+    * Combine these two reducers
+      * Import
+       ```javascript
+        import {createStore, combineReducers} from 'redux';
+       ```
+      * Combine
+       ```javascript
+        const store = createStore(
+            combineReducers(
+                { 
+                    expenses: expensesReducer,
+                    filters: filtersReducer
+                }
+        ));
+       ```
 * ES6 Spread Operator in Reducers
 * Spreading Objects
 * Wrap up Our Reducers 
