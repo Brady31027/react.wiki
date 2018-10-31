@@ -281,6 +281,65 @@ Agenda
                 }
         ));
        ```
+* Implement the Actions & Reducers
+  * Add an expense
+    * Install UUID
+     ```sh
+      npm install uuid@3.1.0
+     ```
+    * Action Implementation
+     ```javascript
+      const addExpense = ({desc = '', note = '', amount = 0, createdAt = 0} = {}) => {
+          return {
+              type: "ADD_EXPENSE",
+              expense: {
+                  id: uuid(),
+                  desc: desc,
+                  note: note,
+                  amount: amount,
+                  createdAt: createdAt
+              }
+          };
+      };
+     ```
+    * Reducer Implementation
+     ```javascript
+      case 'ADD_EXPENSE':
+        // The push() adds elements to the end of an array and returns the new length of the array. 
+        // The concat() is used to merge arrays. 
+           
+        // Concat does not change the existing arrays, but instead returns a new array.
+        // return state.concat(action.expense);
+        return [...state, action.expense];
+     ```
+    * Caller
+     ```javascript
+      const item1 = store.dispatch(addExpense({desc: "Rent", amount: 100}));
+     ```
+  * Remove an expense
+    * Implement Actions
+     ```javascript
+      const removeExpense = ({id = undefined} = {}) => {
+          if (id) {
+              return {
+                  type: "REMOVE_EXPENSE",
+                  id: id
+              };
+          }
+      };
+     ```
+    * Implement Reducers
+     ```javascript
+      case 'REMOVE_EXPENSE':
+          return state.filter((item) => {
+              return item.id != action.id;
+          });
+     ```
+    * Caller
+     ```javascript
+      store.dispatch(removeExpense({id: item1.expense.id}));
+     ```
+
 * ES6 Spread Operator in Reducers
 * Spreading Objects
 * Wrap up Our Reducers 
