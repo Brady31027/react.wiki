@@ -457,4 +457,47 @@ Agenda
     store.dispatch(setEndDate(222));
    ``` 
 * Filtering Redux Data
+  * Goal is to combine two types of state: expenses and filters
+  * We can design a function to filter the expense data
+    * Filter function
+     ```javascript
+      const filterData = (expenses, filters) => {
+            return expenses.filter((expense) => {
+                const textMatched = expense.desc.toLowerCase().includes(filters.text.toLowerCase());
+        
+                const startDateMatched = typeof filters.startDate !== 'number' ||
+                    typeof expense.createdAt !== 'number' || 
+                    expense.createdAt >= filters.startDate;
+        
+                const endDateMatched = typeof filters.endDate !== 'number' ||
+                    typeof expense.createdAt !== 'number' || 
+                    expense.createdAt <= filters.endDate;
+        
+                return textMatched && startDateMatched && endDateMatched;
+            });
+      }
+     ```
+    * Caller
+     ```javascript
+      const unsubsribe = store.subscribe(() => {
+          const states = store.getState();
+          const filteredExpenses = filterData(states.expenses, states.filters);
+          console.log(filteredExpenses);
+      });
+     ```
+    * State setup
+     ```javascript
+      const item1 = store.dispatch(addExpense({desc: "Rent", amount: 100, createdAt: 150}));
+      const item2 = store.dispatch(addExpense({desc: "Coffee", amount: 50, createdAt: 250}));
+      const item3 = store.dispatch(addExpense({desc: "Food", amount: 250, createdAt: 350}));
+
+      store.dispatch(removeExpense({id: item3.expense.id}));
+      store.dispatch(editExpense(item2.expense.id, {amount: 150}));
+
+      store.dispatch(setTextFilter('Coffee'));
+      store.dispatch(setSortByDate());
+      store.dispatch(setSortByAmount());
+      store.dispatch(setStartDate(100));
+      store.dispatch(setEndDate(200));
+     ```
 * Sorting Redux Data
