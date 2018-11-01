@@ -501,3 +501,28 @@ Agenda
       store.dispatch(setEndDate(200));
      ```
 * Sorting Redux Data
+  * Modify filtered data by using [ array ].sort( *arrow_function_as_comparing_rule* )
+   ```javascript
+    const filterData = (expenses, filters) => {
+        return expenses.filter((expense) => {
+            const textMatched = expense.desc.toLowerCase().includes(filters.text.toLowerCase());
+        
+            const startDateMatched = typeof filters.startDate !== 'number' ||
+                typeof expense.createdAt !== 'number' || 
+                expense.createdAt >= filters.startDate;
+        
+            const endDateMatched = typeof filters.endDate !== 'number' ||
+                typeof expense.createdAt !== 'number' || 
+                expense.createdAt <= filters.endDate;
+        
+            return textMatched && startDateMatched && endDateMatched;
+        }).sort((a, b) => {
+            if (filters.sortBy === 'date') {
+                // -1 goes to front, 1 goes to rear
+                return a.createdAt < b.createdAt? 1 : -1;
+            } else {
+                return a.amount < b.amount? 1 : -1;
+            }
+        });
+    }
+   ```
