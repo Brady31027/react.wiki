@@ -162,7 +162,7 @@ Agenda
     export default connect()(Expense);
    ```
 * Dropdown for Picking SortBy
-  * Similar to < input /> tag, we use < select > <option ...> ... <option />< select /> tag here
+  * Similar to < input /> tag, we use < select > <option ...> ... < option />< select /> tag here
   * Remember to set the value attribute and register the onChange handler
    ```javascript
     <select value={props.filters.sortBy} onChange={(e)=>{
