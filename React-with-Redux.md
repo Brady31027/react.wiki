@@ -211,6 +211,47 @@ Agenda
    ```
   * Note: The submit process is yet to implement!
 * Setup a Date Picker
+  * Install third party libs
+    * Momentjs: https://momentjs.com/
+     ```sh
+      npm install moment@2.18.1
+     ```
+    * Airbnb Date Picker: https://github.com/airbnb/react-dates
+     ```sh
+      npm install react-addons-shallow-compare # required by react-dates
+      npm install react-dates@12.7.0
+     ```
+  * Import
+   ```javascript
+    import moment from 'moment';
+    import {SingleDatePicker} from 'react-dates';
+    import 'react-dates/lib/css/_datepicker.css';
+   ```
+  * Implementation
+   ```javascript
+    <SingleDatePicker
+        date={this.state.createdAt} // momentPropTypes.momentObj or null
+        onDateChange={(createdAt) => this.setState({ createdAt })} // PropTypes.func.isRequired
+        focused={this.state.focused} // PropTypes.bool
+        onFocusChange={({ focused }) => this.setState({ focused })} // PropTypes.func.isRequired
+        numberOfMonths={1}
+        isOutsideRange={() => false}
+        isDayBlocked={(day) => {
+            if (day.format('L') === '11/03/2018') {
+                return true;
+            } else {
+                return false;
+            }
+        }}
+        isDayHighlighted={(day)=> {
+            if (day.format('dddd') === 'Sunday') {
+                return true;
+            } else {
+                return false;
+            }
+        }}
+    />
+   ```
 * Wiring up Add Expense
 * Wiring up Edit Expense
 * Redux Dev Tools
