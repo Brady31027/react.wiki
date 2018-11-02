@@ -161,8 +161,21 @@ Agenda
 
     export default connect()(Expense);
    ```
-
 * Dropdown for Picking SortBy
+  * Similar to < input /> tag, we use < select > <option ...> ... <option />< select /> tag here
+  * Remember to set the value attribute and register the onChange handler
+   ```javascript
+    <select value={props.filters.sortBy} onChange={(e)=>{
+       if (e.target.value === 'date') {
+            props.dispatch(setSortByDate())
+       } else {
+            props.dispatch(setSortByAmount())
+       }
+    }}>
+         <option value="date">sort by date</option>
+         <option value="amount">sort by amount</option>
+    </select>
+   ```
 * Creating Expense Add/Edit Form
 * Setup a Date Picker
 * Wiring up Add Expense
