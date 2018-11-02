@@ -177,6 +177,39 @@ Agenda
     </select>
    ```
 * Creating Expense Add/Edit Form
+  * Create a form to let user enter a new expense
+   ```javascript
+    <form>
+        <input type="text" 
+               placeholder="Description" 
+               autoFocus="true" 
+               value={this.state.desc} 
+               onChange={(e) => {
+                    const desc = e.target.value;
+                    this.setState(() => ({ desc }));
+        }}></input>
+
+        <input type="number" 
+               placeholder="Amount" 
+               value={this.state.value} 
+               onChange={(e)=>{
+                    const amount = e.target.value;
+                    if (amount.match(/^\d{1,}(\.\d{0,2})?$/)) {
+                        this.setState(()=>({amount}));
+                    }
+        }}></input>
+
+        <textarea placeholder="Note" 
+                  value={this.state.note}
+                  onChange={(e)=>{
+                      const note = e.target.value;
+                      this.setState(() => ({note}));
+        }}></textarea>
+
+        <button>submit</button>
+    </form>
+   ```
+  * Note: The submit process is yet to implement!
 * Setup a Date Picker
 * Wiring up Add Expense
 * Wiring up Edit Expense
