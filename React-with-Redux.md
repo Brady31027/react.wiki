@@ -1,0 +1,171 @@
+Agenda
+
+* Organizing Redux
+  * We can categorize the Redux related source files into 4 folders
+    * Actions
+      * expenses.js
+      * filters.js
+    * Reducers
+      * expenses.js
+      * filters.js
+    * Store
+      * configureStore.js
+    * Selectors 
+      * expenses.js
+* Higher Order Component
+  * HOC is a component which is used for rendering another component
+  * Advantages
+    * Re-use code
+    * Rendering hijacking
+    * Abstract states
+    * Props manipulation
+  * Basic example 
+   ```javascript
+    // basic component
+    const BasicComp = (props) => {
+        return (
+            <div>
+                <p>This is basic component: index {props.index}</p>
+            </div>
+        );
+    }
+
+    const wrappingFunction = (InputComp) => {
+        // generate an anon HOC comp which will leverage the input basic component
+        return (props) => {
+            return (
+                <div>
+                    <p>This is wrapping component</p>
+                    <InputComp {...props} />
+                </div>
+            );
+        }
+    }
+
+    const WrappedComp = wrappingFunction(BasicComp); // generated HOC
+
+    ReactDOM.render(<WrappedComp index={123} />, document.getElementById('app'));
+   ```
+* Connecting Store and Component with React-Redux
+  * Use Provider and connect function to link React and Redux
+    * Ref: https://react-redux.js.org/docs/introduction/quick-start 
+  * Install 
+   ```sh
+    npm install react-redux@5.0.5
+   ```
+  * Usage
+    * Import Provider in the root
+     ```javascript
+      import { Provider } from "react-redux";
+     ```
+    * Insert Provider to the render tag, so store can be passed to React app
+     ```javascript
+      ReactDOM.render(
+          <Provider store={store}>
+              <AppRouter />
+          </Provider> , 
+          document.getElementById('app'));
+     ```
+    * Use connect function to connect each component to the store
+     ```javascript
+      import React from 'react';
+      import {connect} from 'react-redux';
+
+      const Expenses = (props) => {
+          return (
+              <div>
+                  <p>Expenses List:</p>
+                  {
+                      props.expenses.length
+                  }
+              </div>
+          );
+      }
+
+      const mapStateToProps = (state) => {
+          return {
+              expenses: state.expenses
+          };
+      }
+
+      export default connect(mapStateToProps)(Expenses);
+     ```
+* Rendering Individual Expenses
+  * Design component for each expense
+   ```javascript
+    const Expense = (props) => (
+        <div>
+            <h3>{props.expense.desc}</h3>
+            <p>{props.expense.amount} - {props.expense.createdBy}</p>
+        </div>
+    );
+
+    export default Expense;
+   ```
+  * Combine Expense Component to Expense**s** Component
+   ```javascript
+    const Expenses = (props) => {
+        return (
+            <div>
+                <p>Expenses List:</p>
+                { props.expenses.length > 0 ?
+                    <ul>
+                    {
+                        props.expenses.map((expense) => {
+                            return <li key={expense.desc}><Expense expense={expense}/></li>
+                        })
+                    } 
+                    </ul> :
+                        <p>Empty List</p> 
+                }
+            </div>
+        );
+    }
+   ```
+* Controlled Input for Filters
+  * Create an input for the user to enter the text filter
+    * Use < input /> for the user to enter some text
+    * Use **value** attribute to set the default value
+    * Register **onChange** handler to bind to the *setTextFilter* action
+     ```javascript
+      const FilterText = (props) => {
+          return (
+              <div>
+                  <input type="text" value={props.filters.text} onChange={(e) => {
+                      props.dispatch(setTextFilter(e.target.value))
+                  }}></input>
+              </div>
+          );
+      }
+
+      const mapStateToFilter = (state) => {
+          return {
+              filters: state.filters
+          };
+      }
+
+      export default connect(mapStateToFilter)(FilterText);
+     ```
+* Remove Individual Expense
+  * Use button to trigger the removal
+   ```javascript
+    const Expense = (props) => (
+        <div>
+            <h3>{props.expense.desc}</h3>
+            <p>{props.expense.amount} - {props.expense.createdBy}</p>
+            <button onClick={ () => {
+                props.dispatch(removeExpense({id: props.expense.id}));
+                }}>remove</button>
+        </div>
+    );
+
+    export default connect()(Expense);
+   ```
+
+* Dropdown for Picking SortBy
+* Creating Expense Add/Edit Form
+* Setup a Date Picker
+* Wiring up Add Expense
+* Wiring up Edit Expense
+* Redux Dev Tools
+* Filtering by Dates
