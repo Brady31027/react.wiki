@@ -345,4 +345,19 @@ Agenda
    ```
 * Redux Dev Tools
   * https://github.com/zalmoxisus/redux-devtools-extension
+  * Insert debugging code into createStore()
+   ```javascript
+    const getStore = () => {
+        const store = createStore(
+            combineReducers(
+                { 
+                    expenses: expensesReducer,
+                    filters: filtersReducer
+                }
+            ),
+            window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
+        );
+        return store;
+    }
+   ```
 * Filtering by Dates
