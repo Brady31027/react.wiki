@@ -283,5 +283,51 @@ Agenda
       );
      ```
 * Wiring up Edit Expense
+  * Design EditExpense Component
+   ```javascript
+    class EditExpense extends React.Component {
+        constructor(props) {
+            super(props);
+        }
+    
+        render() {
+            return (
+                <div>
+                    <ExpenseForm
+                        expense={this.props.expense} 
+                        onSubmit={(expense) => {
+                            this.props.dispatch(editExpense(this.props.expense.id, expense));
+                            this.props.history.push('/');
+                        }}/>
+                </div>
+            );
+        }
+    }
+    
+    const mapStateToProps = (state, props) => {
+        return {
+            // obtain the expense object according to the id
+            expense: state.expenses.find((expense) => {
+                return expense.id === props.match.params.id;
+            })
+        }
+    }
+    export default connect(mapStateToProps)(EditExpense);
+   ```
+  * We re-use ExpenseForm here, so we have to modify the constructor in ExpenseForm
+   ```javascript
+    constructor(props) {
+        super(props);
+        
+        this.state = {
+            desc : this.props.expense.desc? this.props.expense.desc: '',
+            amount : this.props.expense.amount? (this.props.expense.amount / 100).toString(): 0,
+            note : this.props.expense.note? this.props.expense.note: '',
+            createdAt : this.props.expense.createdAt? moment(this.props.expense.createdAt): moment() ,
+            focused : false,
+            error: ''
+        };
+    }
+   ```
 * Redux Dev Tools
 * Filtering by Dates
