@@ -329,5 +329,19 @@ Agenda
         };
     }
    ```
+  * Move remove button from dashboard to edit page
+   ```javascript
+     <ExpenseForm
+         expense={this.props.expense} 
+         onSubmit={(expense) => {
+             this.props.dispatch(editExpense(this.props.expense.id, expense));
+             this.props.history.push('/');
+     }}/>
+     
+     <button onClick={ () => {
+         this.props.dispatch(removeExpense({id: this.props.expense.id}));
+         this.props.history.push('/');
+     }}>remove</button>
+   ```
 * Redux Dev Tools
 * Filtering by Dates
