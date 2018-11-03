@@ -253,6 +253,35 @@ Agenda
     />
    ```
 * Wiring up Add Expense
+  * Implement the function to add an expense via form submission
+    * Pass a callback function from AddExpense component to ExpenseForm component
+     ```javascript
+      <ExpenseForm onSubmit={(expense)=>{
+         props.dispatch(addExpense(expense));
+         props.history.push('/');
+      }} /> 
+     ```
+      * Remember to connect to Redux via connect()
+       ```javascript
+        export default connect()(AddExpensePage);
+       ```
+      * Since we don't have to pass Redux states to AddExpensePage Component, we don't have to mapStateToProps()
+      * Call history.push( *path* ) to **transport the page** automatically
+    * Form submit function
+     ```javascript
+      <form onSubmit={onSubmitHandler}>
+     ```
+    * Implement onSubmitHandler
+     ```javascript
+      this.props.onSubmit(
+         {
+             desc:   this.state.desc,
+             amount: parseFloat(this.state.amount, 10) * 100,
+             note:   this.state.note,
+             createdAt:this.state.createdAt.valueOf()
+         }
+      );
+     ```
 * Wiring up Edit Expense
 * Redux Dev Tools
 * Filtering by Dates
