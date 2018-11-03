@@ -344,4 +344,5 @@ Agenda
      }}>remove</button>
    ```
 * Redux Dev Tools
+  * https://github.com/zalmoxisus/redux-devtools-extension
 * Filtering by Dates
