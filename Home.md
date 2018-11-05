@@ -22,7 +22,7 @@
 * [React with Redux](https://github.com/Brady31027/react/wiki/React-with-Redux)
 * Testing Your Application
 * Deploying Your Apps
-* Firebase 101
+* [Firebase 101](https://github.com/Brady31027/react/wiki/Firebase-101)
 * Firebase with Redux
 * Firebase Authentication
 * Styling Budget App
