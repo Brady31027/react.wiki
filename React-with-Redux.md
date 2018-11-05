@@ -361,3 +361,70 @@ Agenda
     }
    ```
 * Filtering by Dates
+  * Ref-1
+    * https://momentjs.com/docs/#/manipulating/start-of/ 
+    * https://momentjs.com/docs/#/manipulating/end-of/
+  * Change the default value of the filters Reducer
+   ```javascript
+    // filters reducer
+    const FilterDefaultState = {
+        text: "",
+        sortBy: "amount",
+        startDate: moment().startOf('month'),
+        endDate: moment().endOf('month'),
+    };
+   ```
+  * Implement DateRangePicker
+    * DateRangePicker from "react-dates"
+     ```javascript
+      <DateRangePicker 
+          startDate={this.props.filters.startDate}
+          endDate={this.props.filters.endDate}
+          onDatesChange={this.onDatesChange}
+          focusedInput={this.state.focused}
+          onFocusChange={this.onFocusChange}
+          showClearDates={true}
+          numberOfMonths={1}
+          isOutsideRange={() => false}
+      />
+     ```
+    * Implement onDateChange and onFocusChange callbacks
+     ```javascript
+      onDatesChange({ startDate, endDate }) {
+        this.props.dispatch(setStartDate(startDate));
+        this.props.dispatch(setEndDate(endDate));
+      }
+      onFocusChange(focused) {
+        this.setState(() => ({ focused }));
+      }
+     ```
+    * Bind onDateChange and onFocusChange, create "focused" state
+     ```javascript
+      constructor(props){
+        super(props);
+        this.state = {
+            focused : null,
+        }
+
+        this.onDatesChange = this.onDatesChange.bind(this);
+        this.onFocusChange = this.onFocusChange.bind(this);
+      }
+     ```
+  * Ref-2
+    * https://momentjs.com/docs/#/query/
+  * Modify selector subject to date range
+   ```javascript
+    const filterData = (expenses, filters) => {
+        return expenses.filter((expense) => {
+            // ...
+            const createdAtMoment = moment(expense.createdAt);
+            const startDateMatched = filters.startDate ? 
+                  filters.startDate.isSameOrBefore(createdAtMoment, 'day'): true;
+            const endDateMatched = filters.endDate ? 
+                  filters.endDate.isSameOrAfter(createdAtMoment, 'day') : true;
+        
+            return textMatched && startDateMatched && endDateMatched;
+    }).sort((a, b) => {
+       // ...
+    }
+   ```
