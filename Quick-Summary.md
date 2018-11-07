@@ -1,0 +1,56 @@
+Installed Packages
+* "babel-cli": "^6.24.1",
+* "babel-core": "^6.25.0",
+* "babel-loader": "^7.1.1",
+* "babel-plugin-transform-object-rest-spread": "^6.26.0",
+* "babel-preset-env": "^1.5.2",
+* "babel-preset-react": "^6.24.1",
+* "css-loader": "^0.28.4",
+* "live-server": "^1.2.0",
+* "moment": "^2.18.1",
+* "node-sass": "^4.9.4",
+* "react": "^15.6.1",
+* "react-addons-shallow-compare": "^15.6.2",
+* "react-dates": "^12.7.0",
+* "react-dom": "^15.6.1",
+* "react-modal": "^2.2.2",
+* "react-redux": "^5.0.5",
+* "react-router-dom": "^4.2.2",
+* "redux": "^3.7.2",
+* "sass-loader": "^6.0.6",
+* "style-loader": "^0.18.2",
+* "uuid": "^3.1.0",
+* "validator": "^8.0.0",
+* "webpack": "^3.1.0",
+* "webpack-dev-server": "^2.5.1"
+  
+Build Scripts
+* "build": "webpack"
+* "serve": "webpack-dev-server"
+  
+Babel
+* Presets
+  * "env"
+  * "react"
+* Plugins
+  * "transform-object-rest-spread"
+
+Webpack
+* Entry
+  * entry: './src/app.js'
+* Output
+  * path: path.join(__dirname, 'public')
+  * filename: 'bundle.js'
+* Loader
+  * JS
+    * loader: 'babel-loader'
+    * test: /\.js$/
+    * exclude: /node_modules/
+  * CSS
+    * test: /\.s?css$/
+    * use: [ 'style-loader', 'css-loader', 'sass-loader' ]
+* DevTool
+  * devtool: 'cheap-module-eval-source-map'
+* DevServer
+  * contentBase:  path.join(__dirname, 'public')
+  * historyApiFallback: true
