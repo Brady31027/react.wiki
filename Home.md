@@ -20,8 +20,10 @@
 * [React-Router](https://github.com/Brady31027/react/wiki/React-Router)
 * [Redux](https://github.com/Brady31027/react/wiki/Redux)
 * [React with Redux](https://github.com/Brady31027/react/wiki/React-with-Redux)
-* [Quick Summary]()
+* [Quick Summary](https://github.com/Brady31027/react/wiki/Quick-Summary)
 
+***
+  
 * Testing Your Application
 * Deploying Your Apps
 * [Firebase 101](https://github.com/Brady31027/react/wiki/Firebase-101)
