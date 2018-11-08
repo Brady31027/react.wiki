@@ -103,6 +103,42 @@ Agenda
     });
    ```
 * ES6 Promises
+  * Promise can help us to execute heavy tasks with async way
+  * Basic usage
+    * New a Promise object with an arrow function which contains two callbacks
+      * Resolve: task is done successfully
+      * Reject: something went wrong during task execution
+    * Call promise_obj.then() to handle the return data from Resolve or Reject
+      * If data is from Resolve, we can obtain the return obj in the **then** block
+      * If data is from Reject, we can obtain the return ob in the **catch** block
+    * Example
+     ```javascript
+      const promise = new Promise((resolve, reject) => {
+           setTimeout(() => {
+             resolve("Task is done successfully");
+           }, 1000); // trigger in 1 sec
+
+          // We can only have one resolve() or reject() because it behaves like "return",
+          // so the following code won't be executed
+          setTimeout(() => {
+             reject("Something went wrong");
+          }, 3000); // trigger in 3 sec
+      });
+
+      promise.then((data)=> {
+         console.log(data);
+      }).catch((error) => {
+         console.log(error);
+      });
+     ```  
+    * then().catch() can be simplified as the following code
+     ```javascript
+      promise.then((data)=> {
+         console.log(data);
+      }, (error) => {
+         console.log(error);
+      });
+     ```
 * Primises with Firebase
 * Remove Data from Firebase
 * Update Date in Firebase
