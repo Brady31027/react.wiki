@@ -93,5 +93,51 @@ Agenda
 * Create a Separate Test DB
 * Heroku Env Variables
 * Fetching Expenses
+  * Create a temp loading page in root
+   ```javascript
+    ReactDOM.render(<p>Loading...</p>, document.getElementById('app'));
+
+    store.dispatch(asyncFetchExpenses()).then(() => {
+        ReactDOM.render(
+            <Provider store={store}>
+                <AppRouter />
+            </Provider> , 
+            document.getElementById('app'));
+    }).catch((e) => {
+        console.log("something went wrong", e);
+    });
+   ```
+  * Implement async and sync fetching actions
+   ```javascript
+    // sync fetch call
+    export const fetchExpenses = (expenses) => {
+        return {
+            type: "FETCH_EXPENSES",
+            expenses: expenses
+        }
+    }
+
+    // async fetch call
+    export const asyncFetchExpenses = () => {
+        // return a function
+        return ( dispatch ) => {
+            return database.ref('expenses').once('value').then((snapshot)=> {
+                const expenses = [];
+                snapshot.forEach(( item ) => {
+                    expenses.push(item.val());
+                });
+                // call sync actions to modify the data in store
+                dispatch(fetchExpenses(expenses));
+            }).catch((e)=> {
+                console.log('something went wrong', e);
+            })
+        }
+    }
+   ```
+  * Create corresponding reducer
+   ```javascript
+    case 'FETCH_EXPENSES':
+        return action.expenses;
+   ```
 * Remove Expense
 * Update Expense
